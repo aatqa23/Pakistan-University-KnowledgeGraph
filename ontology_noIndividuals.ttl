@@ -1,0 +1,562 @@
+@prefix : <http://example.org/university-ontology#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://example.org/university-ontology#> .
+
+<http://example.org/university-ontology#UniversityOntology> rdf:type owl:Ontology ;
+                                                             owl:imports <file:///C:/Users/User/Downloads/universities_output_patched.ttl> ,
+                                                                         <file:/Users/atqarehman/Desktop/sem5/KRR/project/23i-0129_Ayesha-Khan_23i-0135_Nawaal_23i-0012_Aatqa-Rehman/dataset_converted.ttl> .
+
+#################################################################
+#    Datatypes
+#################################################################
+
+###  http://www.w3.org/2001/XMLSchema#gYear
+xsd:gYear rdf:type rdfs:Datatype .
+
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://example.org/university-ontology#charteredBy
+:charteredBy rdf:type owl:ObjectProperty ,
+                      owl:InverseFunctionalProperty ;
+             rdfs:domain :University ;
+             rdfs:range :CharteringAuthority .
+
+
+###  http://example.org/university-ontology#hasCampus
+:hasCampus rdf:type owl:ObjectProperty ;
+           rdfs:domain :University ;
+           rdfs:range :Campus .
+
+
+###  http://example.org/university-ontology#hasCategoryType
+:hasCategoryType rdf:type owl:ObjectProperty ;
+                 rdfs:domain :University ;
+                 rdfs:range :CategoryType .
+
+
+###  http://example.org/university-ontology#hasDistanceStatus
+:hasDistanceStatus rdf:type owl:ObjectProperty ;
+                   rdfs:domain :University ;
+                   rdfs:range :DistanceEducationStatus .
+
+
+###  http://example.org/university-ontology#hasGISLocation
+:hasGISLocation rdf:type owl:ObjectProperty ;
+                rdfs:domain :University ;
+                rdfs:range :GISLocation .
+
+
+###  http://example.org/university-ontology#hasMapLocation
+:hasMapLocation rdf:type owl:ObjectProperty ;
+                rdfs:domain :University ;
+                rdfs:range :MapLocation .
+
+
+###  http://example.org/university-ontology#hasRecognitionStatus
+:hasRecognitionStatus rdf:type owl:ObjectProperty ;
+                      rdfs:domain :University ;
+                      rdfs:range :RecognitionStatus .
+
+
+###  http://example.org/university-ontology#hasSector
+:hasSector rdf:type owl:ObjectProperty ,
+                    owl:FunctionalProperty ;
+           rdfs:domain :University ;
+           rdfs:range :Sector .
+
+
+###  http://example.org/university-ontology#hasWebsite
+:hasWebsite rdf:type owl:ObjectProperty ;
+            rdfs:domain :University ;
+            rdfs:range :Website .
+
+
+###  http://example.org/university-ontology#locatedInCity
+:locatedInCity rdf:type owl:ObjectProperty ;
+               rdfs:domain :University ;
+               rdfs:range :City .
+
+
+###  http://example.org/university-ontology#locatedInProvince
+:locatedInProvince rdf:type owl:ObjectProperty ;
+                   rdfs:domain :City ;
+                   rdfs:range :Province .
+
+
+#################################################################
+#    Data properties
+#################################################################
+
+###  http://example.org/university-ontology#contactPhone
+:contactPhone rdf:type owl:DatatypeProperty ;
+              rdfs:domain :ContactInformation ;
+              rdfs:range xsd:string .
+
+
+###  http://example.org/university-ontology#establishedYear
+:establishedYear rdf:type owl:DatatypeProperty ;
+                 rdfs:domain :EstablishmentEvent ;
+                 rdfs:range xsd:gYear .
+
+
+###  http://example.org/university-ontology#imageURL
+:imageURL rdf:type owl:DatatypeProperty ;
+          rdfs:domain :ImageResource ;
+          rdfs:range xsd:anyURI .
+
+
+###  http://example.org/university-ontology#latitude
+:latitude rdf:type owl:DatatypeProperty ;
+          rdfs:domain :GISLocation ;
+          rdfs:range xsd:decimal .
+
+
+###  http://example.org/university-ontology#longitude
+:longitude rdf:type owl:DatatypeProperty ;
+           rdfs:domain :GISLocation ;
+           rdfs:range xsd:decimal .
+
+
+###  http://example.org/university-ontology#mapURL
+:mapURL rdf:type owl:DatatypeProperty ;
+        rdfs:domain :MapLocation ;
+        rdfs:range xsd:anyURI .
+
+
+###  http://example.org/university-ontology#universityName
+:universityName rdf:type owl:DatatypeProperty ;
+                rdfs:domain :University ;
+                rdfs:range xsd:string .
+
+
+###  http://example.org/university-ontology#websiteURL
+:websiteURL rdf:type owl:DatatypeProperty ;
+            rdfs:domain :Website ;
+            rdfs:range xsd:anyURI .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://example.org/university-ontology#Campus
+:Campus rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#CategoryType
+:CategoryType rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#CharteringAuthority
+:CharteringAuthority rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#City
+:City rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#ContactInformation
+:ContactInformation rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#DistanceEducationStatus
+:DistanceEducationStatus rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#DistanceEducationUniversity
+:DistanceEducationUniversity rdf:type owl:Class ;
+                             owl:equivalentClass [ owl:intersectionOf ( :University
+                                                                        [ rdf:type owl:Restriction ;
+                                                                          owl:onProperty :hasDistanceStatus ;
+                                                                          owl:hasValue :DistanceYes
+                                                                        ]
+                                                                      ) ;
+                                                   rdf:type owl:Class
+                                                 ] .
+
+
+###  http://example.org/university-ontology#EstablishmentEvent
+:EstablishmentEvent rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#FlexibleLearningUniversity
+:FlexibleLearningUniversity rdf:type owl:Class ;
+                            owl:equivalentClass [ rdf:type owl:Class ;
+                                                  owl:unionOf ( :DistanceEducationUniversity
+                                                                :NonDistanceUniversity
+                                                              )
+                                                ] .
+
+
+###  http://example.org/university-ontology#GISLocation
+:GISLocation rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#ImageResource
+:ImageResource rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#MapLocation
+:MapLocation rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#MultiCampusUniversity
+:MultiCampusUniversity rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( :University
+                                                                  [ rdf:type owl:Restriction ;
+                                                                    owl:onProperty :hasCampus ;
+                                                                    owl:minCardinality "2"^^xsd:nonNegativeInteger
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] .
+
+
+###  http://example.org/university-ontology#NonDistanceUniversity
+:NonDistanceUniversity rdf:type owl:Class ;
+                       owl:equivalentClass [ owl:intersectionOf ( :University
+                                                                  [ rdf:type owl:Class ;
+                                                                    owl:complementOf :DistanceEducationUniversity
+                                                                  ]
+                                                                ) ;
+                                             rdf:type owl:Class
+                                           ] .
+
+
+###  http://example.org/university-ontology#PrivateUniversity
+:PrivateUniversity rdf:type owl:Class ;
+                   owl:equivalentClass [ owl:intersectionOf ( :University
+                                                              [ rdf:type owl:Restriction ;
+                                                                owl:onProperty :hasSector ;
+                                                                owl:hasValue :Private
+                                                              ]
+                                                            ) ;
+                                         rdf:type owl:Class
+                                       ] .
+
+
+###  http://example.org/university-ontology#Province
+:Province rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#PublicGeneralUniversity
+:PublicGeneralUniversity rdf:type owl:Class ;
+                         owl:equivalentClass [ owl:intersectionOf ( :PublicUniversity
+                                                                    [ rdf:type owl:Restriction ;
+                                                                      owl:onProperty :hasCategoryType ;
+                                                                      owl:hasValue :General
+                                                                    ]
+                                                                  ) ;
+                                               rdf:type owl:Class
+                                             ] .
+
+
+###  http://example.org/university-ontology#PublicUniversity
+:PublicUniversity rdf:type owl:Class ;
+                  owl:equivalentClass [ owl:intersectionOf ( :University
+                                                             [ rdf:type owl:Restriction ;
+                                                               owl:onProperty :hasSector ;
+                                                               owl:hasValue :Public
+                                                             ]
+                                                           ) ;
+                                        rdf:type owl:Class
+                                      ] .
+
+
+###  http://example.org/university-ontology#RecognitionStatus
+:RecognitionStatus rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#RecognizedUniversity
+:RecognizedUniversity rdf:type owl:Class ;
+                      owl:equivalentClass [ owl:intersectionOf ( :University
+                                                                 [ rdf:type owl:Restriction ;
+                                                                   owl:onProperty :hasRecognitionStatus ;
+                                                                   owl:hasValue :YesStatus
+                                                                 ]
+                                                               ) ;
+                                            rdf:type owl:Class
+                                          ] .
+
+
+###  http://example.org/university-ontology#Sector
+:Sector rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#SingleCampusUniversity
+:SingleCampusUniversity rdf:type owl:Class ;
+                        owl:equivalentClass [ owl:intersectionOf ( :University
+                                                                   [ rdf:type owl:Restriction ;
+                                                                     owl:onProperty :hasCampus ;
+                                                                     owl:cardinality "1"^^xsd:nonNegativeInteger
+                                                                   ]
+                                                                 ) ;
+                                              rdf:type owl:Class
+                                            ] .
+
+
+###  http://example.org/university-ontology#University
+:University rdf:type owl:Class .
+
+
+###  http://example.org/university-ontology#Website
+:Website rdf:type owl:Class .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://dbpedia.org/resource/Abbottabad
+<http://dbpedia.org/resource/Abbottabad> rdf:type owl:NamedIndividual ;
+                                         owl:sameAs :Abbottabad .
+
+
+###  http://example.org/university-ontology#Abbottabad
+
+###  http://dbpedia.org/resource/Abdul_Wali_Khan_University
+<http://dbpedia.org/resource/Abdul_Wali_Khan_University> rdf:type owl:NamedIndividual ;
+                                                         owl:sameAs :Abdul_Wali_Khan_University .
+
+
+###  http://example.org/university-ontology#Abdul_Wali_Khan_University
+
+###  http://dbpedia.org/resource/Aga_Khan_University
+<http://dbpedia.org/resource/Aga_Khan_University> rdf:type owl:NamedIndividual ;
+                                                  owl:sameAs :Aga_Khan_University .
+
+
+###  http://example.org/university-ontology#Aga_Khan_University
+
+###  http://dbpedia.org/resource/Air_University
+<http://dbpedia.org/resource/Air_University> rdf:type owl:NamedIndividual ;
+                                             owl:sameAs :Air_University_Islamabad .
+
+
+###  http://example.org/university-ontology#Air_University_Islamabad
+:Air_University_Islamabad rdf:type owl:NamedIndividual .
+
+
+###  http://dbpedia.org/resource/Allama_Iqbal_Open_University
+<http://dbpedia.org/resource/Allama_Iqbal_Open_University> rdf:type owl:NamedIndividual ;
+                                                           owl:sameAs :Allama_Iqbal_Open_University .
+
+
+###  http://example.org/university-ontology#Allama_Iqbal_Open_University
+
+###  http://dbpedia.org/resource/Azad_Kashmir
+<http://dbpedia.org/resource/Azad_Kashmir> rdf:type owl:NamedIndividual ;
+                                           owl:sameAs :AzadJammuKashmir .
+
+
+###  http://example.org/university-ontology#AzadJammuKashmir
+
+###  http://dbpedia.org/resource/Bahauddin_Zakariya_University
+<http://dbpedia.org/resource/Bahauddin_Zakariya_University> rdf:type owl:NamedIndividual ;
+                                                            owl:sameAs :Bahauddin_Zakariya_University_BZU_Multan .
+
+
+###  http://example.org/university-ontology#Bahauddin_Zakariya_University_BZU_Multan
+:Bahauddin_Zakariya_University_BZU_Multan rdf:type owl:NamedIndividual .
+
+
+###  http://dbpedia.org/resource/Bahria_University
+<http://dbpedia.org/resource/Bahria_University> rdf:type owl:NamedIndividual ;
+                                                owl:sameAs :Bahria_University .
+
+
+###  http://example.org/university-ontology#Bahria_University
+
+###  http://dbpedia.org/resource/Balochistan
+<http://dbpedia.org/resource/Balochistan> rdf:type owl:NamedIndividual ;
+                                          owl:sameAs :Balochistan .
+
+
+###  http://example.org/university-ontology#Balochistan
+
+###  http://dbpedia.org/resource/Bhera
+<http://dbpedia.org/resource/Bhera> rdf:type owl:NamedIndividual ;
+                                    owl:sameAs :Bhera .
+
+
+###  http://example.org/university-ontology#Bhera
+
+###  http://dbpedia.org/resource/Islamabad
+<http://dbpedia.org/resource/Islamabad> rdf:type owl:NamedIndividual ;
+                                        owl:sameAs :Islamabad .
+
+
+###  http://example.org/university-ontology#Islamabad
+
+###  http://dbpedia.org/resource/Islamabad_Capital_Territory
+<http://dbpedia.org/resource/Islamabad_Capital_Territory> rdf:type owl:NamedIndividual ;
+                                                          owl:sameAs :IslamabadCapitalTerritory .
+
+
+###  http://example.org/university-ontology#IslamabadCapitalTerritory
+
+###  http://dbpedia.org/resource/Karachi
+<http://dbpedia.org/resource/Karachi> rdf:type owl:NamedIndividual ;
+                                      owl:sameAs :Karachi .
+
+
+###  http://example.org/university-ontology#Karachi
+
+###  http://dbpedia.org/resource/Khyber_Pakhtunkhwa
+<http://dbpedia.org/resource/Khyber_Pakhtunkhwa> rdf:type owl:NamedIndividual ;
+                                                 owl:sameAs :KhyberPakhtunkhwa .
+
+
+###  http://example.org/university-ontology#KhyberPakhtunkhwa
+
+###  http://dbpedia.org/resource/Lahore
+<http://dbpedia.org/resource/Lahore> rdf:type owl:NamedIndividual ;
+                                     owl:sameAs :Lahore .
+
+
+###  http://example.org/university-ontology#Lahore
+
+###  http://dbpedia.org/resource/Mardan
+<http://dbpedia.org/resource/Mardan> rdf:type owl:NamedIndividual ;
+                                     owl:sameAs :Mardan .
+
+
+###  http://example.org/university-ontology#Mardan
+
+###  http://dbpedia.org/resource/Nankana_Sahib
+<http://dbpedia.org/resource/Nankana_Sahib> rdf:type owl:NamedIndividual ;
+                                            owl:sameAs :Nankana_Sahib .
+
+
+###  http://example.org/university-ontology#Nankana_Sahib
+
+###  http://dbpedia.org/resource/Peshawar
+<http://dbpedia.org/resource/Peshawar> rdf:type owl:NamedIndividual ;
+                                       owl:sameAs :Peshawar .
+
+
+###  http://example.org/university-ontology#Peshawar
+
+###  http://dbpedia.org/resource/Punjab
+<http://dbpedia.org/resource/Punjab> rdf:type owl:NamedIndividual ;
+                                     owl:sameAs :Punjab .
+
+
+###  http://example.org/university-ontology#Punjab
+
+###  http://dbpedia.org/resource/Quetta
+<http://dbpedia.org/resource/Quetta> rdf:type owl:NamedIndividual ;
+                                     owl:sameAs :Quetta .
+
+
+###  http://example.org/university-ontology#Quetta
+
+###  http://dbpedia.org/resource/Sindh
+<http://dbpedia.org/resource/Sindh> rdf:type owl:NamedIndividual ;
+                                    owl:sameAs :Sindh .
+
+
+###  http://example.org/university-ontology#Sindh
+
+###  http://dbpedia.org/resource/Sukkur
+<http://dbpedia.org/resource/Sukkur> rdf:type owl:NamedIndividual ;
+                                     owl:sameAs :Sukkur .
+
+
+###  http://example.org/university-ontology#Sukkur
+
+###  http://example.org/university-ontology#AgricultureVeterinary
+:AgricultureVeterinary rdf:type owl:NamedIndividual ,
+                                :CategoryType .
+
+
+###  http://example.org/university-ontology#Air_University_Islamabad
+:Air_University_Islamabad rdf:type owl:NamedIndividual .
+
+
+###  http://example.org/university-ontology#ArtsDesign
+:ArtsDesign rdf:type owl:NamedIndividual ,
+                     :CategoryType .
+
+
+###  http://example.org/university-ontology#AzadJammuKashmir
+:AzadJammuKashmir rdf:type owl:NamedIndividual ,
+                           :Province .
+
+
+###  http://example.org/university-ontology#Bahauddin_Zakariya_University_BZU_Multan
+:Bahauddin_Zakariya_University_BZU_Multan rdf:type owl:NamedIndividual .
+
+
+###  http://example.org/university-ontology#Balochistan
+:Balochistan rdf:type owl:NamedIndividual ,
+                      :Province .
+
+
+###  http://example.org/university-ontology#DistanceYes
+:DistanceYes rdf:type owl:NamedIndividual .
+
+
+###  http://example.org/university-ontology#EngineeringTechnology
+:EngineeringTechnology rdf:type owl:NamedIndividual ,
+                                :CategoryType .
+
+
+###  http://example.org/university-ontology#General
+:General rdf:type owl:NamedIndividual ,
+                  :CategoryType .
+
+
+###  http://example.org/university-ontology#IslamabadCapitalTerritory
+:IslamabadCapitalTerritory rdf:type owl:NamedIndividual ,
+                                    :Province .
+
+
+###  http://example.org/university-ontology#KhyberPakhtunkhwa
+:KhyberPakhtunkhwa rdf:type owl:NamedIndividual ,
+                            :Province .
+
+
+###  http://example.org/university-ontology#Medical
+:Medical rdf:type owl:NamedIndividual ,
+                  :CategoryType .
+
+
+###  http://example.org/university-ontology#NoStatus
+:NoStatus rdf:type owl:NamedIndividual ,
+                   :RecognitionStatus .
+
+
+###  http://example.org/university-ontology#Private
+:Private rdf:type owl:NamedIndividual ,
+                  :Sector .
+
+
+###  http://example.org/university-ontology#Public
+:Public rdf:type owl:NamedIndividual ,
+                 :Sector .
+
+
+###  http://example.org/university-ontology#Punjab
+:Punjab rdf:type owl:NamedIndividual ,
+                 :Province .
+
+
+###  http://example.org/university-ontology#Sindh
+:Sindh rdf:type owl:NamedIndividual ,
+                :Province .
+
+
+###  http://example.org/university-ontology#YesStatus
+:YesStatus rdf:type owl:NamedIndividual ,
+                    :RecognitionStatus .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi

@@ -1,0 +1,269 @@
+PREFIX ex: <http://example.org/university-ontology#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+##############################################
+# CQ1: Universities located in Sindh
+##############################################
+SELECT ?u
+WHERE {
+    ?u ex:locatedInCity ?city .
+    ?city ex:locatedInProvince ex:Sindh .
+}
+
+##############################################
+# CQ2: Universities with more than one campus
+##############################################
+SELECT ?u (COUNT(?campus) AS ?campusCount)
+WHERE {
+    ?u ex:hasCampus ?campus .
+}
+GROUP BY ?u
+HAVING (COUNT(?campus) > 1)
+
+##############################################
+# CQ3: Universities offering distance education
+##############################################
+SELECT ?u
+WHERE {
+    ?u ex:hasDistanceStatus ex:DistanceYes .
+}
+
+##############################################
+# CQ4: Categories of universities in Punjab
+##############################################
+SELECT ?u ?category
+WHERE {
+    ?u ex:locatedInCity ?city ;
+       ex:hasCategoryType ?category .
+    ?city ex:locatedInProvince ex:Punjab .
+}
+
+##############################################
+# CQ5: Public universities in the General category
+##############################################
+SELECT ?u ?name
+WHERE {
+    ?u a ex:University ;
+       ex:universityName ?name ;
+       ex:hasSector ex:Public ;
+       ex:hasCategoryType ex:General .
+}
+ORDER BY ?name
+
+##############################################
+# CQ6: Universities located in Khyber Pakhtunkhwa
+##############################################
+SELECT ?u
+WHERE {
+    ?u ex:locatedInCity ?city .
+    ?city ex:locatedInProvince ex:KhyberPakhtunkhwa .
+}
+
+##############################################
+# CQ7: Universities with GIS coordinates
+##############################################
+SELECT ?u ?lat ?lon
+WHERE {
+    ?u ex:hasGISLocation ?g .
+    ?g ex:latitude ?lat ;
+       ex:longitude ?lon .
+}
+
+##############################################
+# CQ8: Public AND non-distance universities
+##############################################
+SELECT ?u
+WHERE {
+    ?u ex:hasSector ex:Public ;
+       ex:hasDistanceStatus ex:DistanceNo .
+}
+
+##############################################
+# CQ9: Recognized universities in Sindh with >1 campus
+##############################################
+SELECT ?u ?name (COUNT(?campus) AS ?campusCount)
+WHERE {
+    ?u a ex:University ;
+       ex:universityName ?name ;
+       ex:hasRecognitionStatus ex:YesStatus ;
+       ex:locatedInCity ?city ;
+       ex:hasCampus ?campus .
+    ?city ex:locatedInProvince ex:Sindh .
+}
+GROUP BY ?u ?name
+HAVING (COUNT(?campus) > 1)
+ORDER BY DESC(?campusCount)
+
+##############################################
+# CQ10: Engineering universities outside Punjab
+##############################################
+SELECT ?u ?name ?province
+WHERE {
+    ?u a ex:University ;
+       ex:universityName ?name ;
+       ex:hasCategoryType ex:EngineeringTechnology ;
+       ex:locatedInCity ?city .
+    ?city ex:locatedInProvince ?province .
+    FILTER (?province != ex:Punjab)
+}
+ORDER BY ?province ?name
+
+##############################################
+# CQ11: Universities chartered by Balochistan govt 
+#       AND recognized AND located in Balochistan
+##############################################
+SELECT ?u ?name
+WHERE {
+    ?u a ex:University ;
+       ex:universityName ?name ;
+       ex:charteredBy ex:Government_of_Balochistan ;
+       ex:hasRecognitionStatus ex:YesStatus ;
+       ex:locatedInCity ?city .
+    ?city ex:locatedInProvince ex:Balochistan .
+}
+ORDER BY ?name
+
+##############################################
+# CQ12: Flexible-learning universities in AJK
+##############################################
+SELECT DISTINCT ?u ?name
+WHERE {
+    ?u a ex:University ;
+       ex:universityName ?name ;
+       ex:hasDistanceStatus ?status ;
+       ex:locatedInCity ?city .
+    ?city ex:locatedInProvince ex:AzadJammuKashmir .
+}
+ORDER BY ?name
+
+##############################################
+# CQ13: Universities in ICT with website + GIS
+##############################################
+SELECT ?u ?website ?lat ?lon
+WHERE {
+    ?u ex:hasWebsite ?w ;
+       ex:hasGISLocation ?g ;
+       ex:locatedInCity ?city .
+    ?city ex:locatedInProvince ex:IslamabadCapitalTerritory .
+    ?w ex:websiteURL ?website .
+    ?g ex:latitude ?lat ;
+       ex:longitude ?lon .
+}
+
+##############################################
+# CQ14: Universities established before year 2000
+##############################################
+SELECT ?u ?year
+WHERE {
+    ?event ex:establishedYear ?year .
+    BIND(IRI(REPLACE(STR(?event), "_Established$", "")) AS ?u)
+    FILTER (STR(?year) < "2000")
+}
+ORDER BY ?year
+
+##############################################
+# CQ15: Universities that do NOT offer distance education
+##############################################
+SELECT ?u
+WHERE {
+    ?u ex:hasDistanceStatus ex:DistanceNo .
+}
+
+##############################################
+# CQ16: Multi-campus classification (>=2 campuses)
+##############################################
+SELECT ?u (COUNT(?campus) AS ?campusCount)
+WHERE {
+    ?u ex:hasCampus ?campus .
+}
+GROUP BY ?u
+HAVING (COUNT(?campus) >= 2)
+
+##############################################
+# CQ17: Province with highest count of recognized universities
+##############################################
+SELECT ?province (COUNT(?u) AS ?count)
+WHERE {
+    ?u ex:hasRecognitionStatus ex:YesStatus ;
+       ex:locatedInCity ?city .
+    ?city ex:locatedInProvince ?province .
+}
+GROUP BY ?province
+ORDER BY DESC(?count)
+LIMIT 1
+
+##############################################
+# CQ18: Category with largest number of universities
+##############################################
+SELECT ?category (COUNT(?u) AS ?count)
+WHERE {
+    ?u ex:hasCategoryType ?category .
+}
+GROUP BY ?category
+ORDER BY DESC(?count)
+LIMIT 1
+
+##############################################
+# CQ19: Federally chartered but in provincial regions
+##############################################
+SELECT ?university ?universityName ?charter ?province
+WHERE {
+    ?university a ex:University ;
+                ex:universityName ?universityName ;
+                ex:charteredBy ?charter ;
+                ex:locatedInCity ?city .
+    ?city ex:locatedInProvince ?province .
+    FILTER(?charter = ex:Government_of_Pakistan)
+    FILTER(?province != ex:IslamabadCapitalTerritory)
+}
+ORDER BY ?province ?universityName
+
+##############################################
+# CQ20: Provinces with NO distance education universities
+##############################################
+SELECT DISTINCT ?province
+WHERE {
+    ?province a ex:Province .
+    FILTER NOT EXISTS {
+        ?u a ex:University ;
+           ex:hasDistanceStatus ex:DistanceYes ;
+           ex:locatedInCity ?city .
+        ?city ex:locatedInProvince ?province .
+    }
+}
+ORDER BY ?province
+
+##############################################
+# CQ21: Provinces with most newly established universities (after 2010)
+##############################################
+SELECT ?province (COUNT(?u) AS ?count)
+WHERE {
+    ?u a ex:University ;
+       ex:locatedInCity ?city .
+    ?city ex:locatedInProvince ?province .
+
+    ?event a ex:EstablishmentEvent ;
+           ex:establishedYear ?year .
+
+    FILTER(STRSTARTS(STR(?event), STR(?u)))
+    FILTER(?year > "2010"^^xsd:gYear)
+}
+GROUP BY ?province
+ORDER BY DESC(?count)
+
+##############################################
+# CQ22: Public/private % by category
+##############################################
+SELECT ?category
+       (SUM(IF(?sector = ex:Public, 1, 0)) AS ?publicCount)
+       (SUM(IF(?sector = ex:Private, 1, 0)) AS ?privateCount)
+       (COUNT(?u) AS ?total)
+       ((SUM(IF(?sector = ex:Public, 1, 0)) / COUNT(?u)) * 100 AS ?publicPercent)
+       ((SUM(IF(?sector = ex:Private, 1, 0)) / COUNT(?u)) * 100 AS ?privatePercent)
+WHERE {
+    ?u a ex:University ;
+       ex:hasCategoryType ?category ;
+       ex:hasSector ?sector .
+}
+GROUP BY ?category
+ORDER BY ?category
